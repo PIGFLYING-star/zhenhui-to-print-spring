@@ -1,99 +1,83 @@
-# 🌸 春天壁纸生成器 | Spring Wallpaper Generator
+# 春日印刷所 · Spring Print Studio
 
-[![Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=flat&logo=vercel)](https://print-spring.cicily.top/)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+把春天，印成一张手机壁纸。
 
-> 一款有趣的互动网页应用，通过模拟复古便签打印机的效果，生成带有春日文案的精美手机壁纸。
+臻辉班 2026 春日主题的互动印刷页面：选择纸张、抽一句春日寄语、写下名字，生成一张可以保存和分享的高清壁纸。
 
-![预览](./public/screenshot.png)
+![预览](public/screenshot.png)
 
-## ⚠️ 版权声明
+## 体验
 
-- **字体**：本项目使用的「字制区喜脉喜欢体」为免费商用字体，感谢字体作者的分享。
-- **图片**：背景图片来源于网络公开素材，仅供学习交流使用。如有侵权请联系删除。
-- **代码**：项目代码采用 MIT 协议开源，可自由使用和修改。
+- **主题纸张**：春水、桃夭、初山、烟雨
+- **春日寄语**：10 条中外文学摘句
+- **实时纸样**：选纸、换句、输入署名都会即时更新
+- **高清输出**：生成 1080 × 2365 PNG
+- **下载链路**：保存图片 / 系统分享 / 再印一张
+- **本地生成**：不上传名字，不需要登录，不依赖后端
 
-## ✨ 功能特色
+## 设计
 
-- 🖨️ **复古打印机动画** - 模拟真实出纸效果的交互动画
-- 🎨 **精美春日背景** - 多款精选春季主题背景图
-- ✍️ **特色中文字体** - 使用「字制区喜脉喜欢体」，文艺感十足
-- 📱 **手机壁纸尺寸** - 完美适配手机屏幕比例
-- 🔊 **沉浸式音效** - 打印音效增强体验感
-- 💾 **一键下载** - 使用 html2canvas 生成高清图片
+整体方向是「春日印刷所」：
 
-## 🚀 在线体验
+- 米白纸张、墨绿文字、印章红
+- 中文衬线标题 + 等宽英文标签
+- 双层纸张叠放、轻微纸纹和油墨边缘
+- 桌面双栏：纸样 / 印刷控制台
+- 手机端自然滚动，预览、选纸、署名、打印依次展开
 
-[点击访问在线演示](https://print-spring.cicily.top/)
+## 性能
 
-## 📦 本地运行
+这次同时重做了资源链路：
+
+- 原 9.5MB TTF 字体不再进入首屏（使用系统中文字体）
+- 背景 PNG 转 WebP，并额外生成主题小图
+- 诗句 PNG 转透明 WebP
+- 移除 html2canvas，改用原生 Canvas 合成
+- 首屏只加载当前纸张和当前诗句
+- 首次加载资源约 **300KB 级别**，不需要等待大字体下载
+
+## 目录结构
+
+```text
+public/
+├── index.html
+├── styles.css
+├── app.js
+├── _headers
+├── screenshot.png
+└── assets/
+    ├── bg-*.webp
+    ├── bg-*-thumb.webp
+    └── quote-*.webp
+
+source-assets/        # 原始 PNG / TTF / 旧版源码，不参与部署
+├── index.original.html
+├── 字制区喜脉喜欢体.ttf
+├── 0-背景-*.png
+└── sentence-*.png
+```
+
+## 本地运行
 
 ```bash
-# 克隆仓库
-git clone https://github.com/yourusername/spring-wallpaper-generator.git
-cd spring-wallpaper-generator
-
-# 打开项目（无需构建，纯静态页面）
-open public/index.html
-# 或直接在浏览器中打开 public/index.html
+python -m http.server 8800
 ```
 
-## 🛠️ 技术栈
+打开 `http://127.0.0.1:8800/`。
 
-- **HTML5** - 语义化结构
-- **CSS3** - 动画与视觉效果
-- **JavaScript** - 交互逻辑
-- **[html2canvas](https://html2canvas.hertzen.com/)** - 网页转图片
+## 部署
 
-## 📁 项目结构
+Cloudflare Pages 项目：
 
-```
-├── public/
-│   ├── index.html              # 主页面
-│   ├── preview.js              # 预览逻辑
-│   ├── *.png                   # 背景图片资源
-│   └── 字制区喜脉喜欢体.ttf      # 中文字体
-├── LICENSE                     # MIT 开源协议
-└── README.md                   # 项目说明
-```
+- 项目名：`zhenhui-to-print-spring`
+- 部署目录：`public`
+- 无 build command
+- 资源缓存由 `public/_headers` 控制
 
-## 🎯 使用场景
+旧的 Vercel 自定义域名 `print-spring.cicily.top` 不在此次 Cloudflare 直传范围内，需要单独在 Vercel 重新部署。
 
-- 📱 为手机换上春日主题壁纸
-- 💌 制作带有个性文案的图片分享给朋友
-- 🎁 生成独特的春日祝福卡片
-- 📝 获取春天相关的文案灵感
+## 版权
 
-## 🖼️ 示例文案
-
-> "春天没有方向，春天只顾开花。" —— 树才
-
-> "出发，到新的爱与新的喧嚣中去！" —— 阿蒂尔·兰波《出发》
-
-> "整个春天，直至夏天，都是生命力独享风流的季节。你要记得，春天的美丽也正在于此，在于纯真和勇敢，在于未通世故。" —— 史铁生
-
-更多文案请查看 [sentence.md](./sentence.md)
-
-## 🤝 贡献指南
-
-欢迎提交 Issue 和 Pull Request！
-
-1. Fork 本仓库
-2. 创建你的分支 (`git checkout -b feature/amazing`)
-3. 提交更改 (`git commit -m 'Add some amazing feature'`)
-4. 推送分支 (`git push origin feature/amazing`)
-5. 创建 Pull Request
-
-## 📄 开源协议
-
-本项目采用 [MIT License](LICENSE) 开源协议。
-
-## 🙏 致谢
-
-- 字体：[字制区喜脉喜欢体](https://www.fonts.net.cn/font-31781481473.html)
-- 图片生成：[html2canvas](https://html2canvas.hertzen.com/)
-- 部署平台：[Vercel](https://vercel.com/)
-
----
-
-Made with ❤️ by [Cicily Wu](https://github.com/cicicily554-hash)
+- 原始春日背景、诗句图与字体素材来自原项目，保留在 `source-assets/`。
+- 页面与下载链路改造代码由本项目维护。
+- 原项目采用 MIT License，详见 [LICENSE](./LICENSE)。
